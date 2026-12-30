@@ -1,0 +1,99 @@
+# Optional: store actual public GitHub statistics in this repository.
+# Install in .github/workflows/profile-stats.yml on the default branch.
+name: Update profile statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+concurrency:
+  group: profile-statistics
+  cancel-in-progress: false
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Generate public GitHub statistics
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: "username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=transparent&title_color=58A6FF&icon_color=79C0FF&text_color=8B949E"
+          path: profile/stats.next.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate public repository language statistics
+        id: languages
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: "username=${{ github.repository_owner }}&layout=compact&langs_count=6&hide_border=true&theme=transparent&title_color=58A6FF&text_color=8B949E"
+          path: profile/top-langs.next.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Install valid cards and update README
+        env:
+          LANGUAGES_OUTCOME: ${{ steps.languages.outcome }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import xml.etree.ElementTree as ET
+
+          def is_svg(path):
+              try:
+                  return path.stat().st_size > 0 and ET.parse(path).getroot().tag.split("}")[-1] == "svg"
+              except (OSError, ET.ParseError):
+                  return False
+
+          stats_next = Path("profile/stats.next.svg")
+          stats = Path("profile/stats.svg")
+          langs_next = Path("profile/top-langs.next.svg")
+          langs = Path("profile/top-langs.svg")
+          if not is_svg(stats_next):
+              raise SystemExit("No valid statistics card was generated.")
+          stats_next.replace(stats)
+
+          if os.environ.get("LANGUAGES_OUTCOME") == "success" and is_svg(langs_next):
+              langs_next.replace(langs)
+          else:
+              langs_next.unlink(missing_ok=True)
+
+          cards = ['<img width="48%" alt="Public GitHub activity" src="./profile/stats.svg" />']
+          if is_svg(langs):
+              cards.append('<img width="40%" alt="Public repository languages" src="./profile/top-langs.svg" />')
+
+          path = Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          start, end = "<!-- profile-stats:start -->", "<!-- profile-stats:end -->"
+          if text.count(start) != 1 or text.count(end) != 1:
+              raise SystemExit("README statistics markers are missing or ambiguous.")
+          prefix, rest = text.split(start, 1)
+          _, suffix = rest.split(end, 1)
+          body = "\n<div align=\"center\">\n\n" + "\n".join(cards) + "\n\n</div>\n"
+          path.write_text(prefix + start + body + end + suffix, encoding="utf-8")
+          PY
+
+      - name: Commit new statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/stats.svg
+          if test -f profile/top-langs.svg; then
+            git add profile/top-langs.svg
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile statistics"
+          git push
