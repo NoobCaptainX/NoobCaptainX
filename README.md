@@ -103,7 +103,12 @@ I'm not trying to master everything at once. I want to understand the fundamenta
 ## GitHub Activity
 
 <!-- profile-stats:start -->
-My contribution calendar is shown on my GitHub profile below this README.
+<div align="center">
+
+<img width="48%" alt="Public GitHub activity" src="./profile/stats.svg" />
+<img width="40%" alt="Public repository languages" src="./profile/top-langs.svg" />
+
+</div>
 <!-- profile-stats:end -->
 
 <sub>Some of my projects are private. Public activity and language distribution are not a complete picture of my learning journey.</sub>
