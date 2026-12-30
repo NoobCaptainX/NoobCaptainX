@@ -1,5 +1,5 @@
 <!-- NoobCaptain · Personal GitHub Profile -->
-<!-- Repository: noobcaptainxzh-cyber/noobcaptainxzh-cyber -->
+<!-- Repository: NoobCaptainX/NoobCaptainX -->
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 **A curious young developer who enjoys programming and exploring technology.**
 
-[GitHub Profile](https://github.com/noobcaptainxzh-cyber) · [My Repositories](https://github.com/noobcaptainxzh-cyber?tab=repositories)
+[GitHub Profile](https://github.com/NoobCaptainX) · [My Repositories](https://github.com/NoobCaptainX?tab=repositories)
 
 </div>
 
@@ -102,17 +102,11 @@ I'm not trying to master everything at once. I want to understand the fundamenta
 
 ## GitHub Activity
 
-<div align="center">
+<!-- profile-stats:start -->
+My contribution calendar is shown on my GitHub profile below this README.
+<!-- profile-stats:end -->
 
-
-<img alt="GitHub activity statistics" height="165" src="https://github-readme-stats.vercel.app/api?username=noobcaptainxzh-cyber&amp;show_icons=true&amp;hide_border=true&amp;theme=transparent&amp;title_color=58A6FF&amp;icon_color=79C0FF&amp;text_color=8B949E&amp;rank_icon=github" />
-<img alt="Languages in public repositories" height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=noobcaptainxzh-cyber&amp;layout=compact&amp;langs_count=6&amp;hide_border=true&amp;theme=transparent&amp;title_color=58A6FF&amp;text_color=8B949E" />
-
-</div>
-
-<sub>These cards reflect available GitHub data and may not include private projects. Language distribution is not a measure of proficiency.</sub>
-
-<!-- Public third-party image services can occasionally be rate-limited. If necessary, remove a temporarily unavailable image or self-host the service. -->
+<sub>Some of my projects are private. Public activity and language distribution are not a complete picture of my learning journey.</sub>
 
 ---
 
@@ -126,3 +120,4 @@ I'm not trying to master everything at once. I want to understand the fundamenta
 <img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:0D1117,55:172554,100:2563EB&amp;height=100&amp;section=footer" />
 
 </div>
+
